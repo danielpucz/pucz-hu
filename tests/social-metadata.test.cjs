@@ -7,14 +7,14 @@ const base = read('src/layouts/BaseLayout.astro');
 const editorial = read('src/layouts/EditorialLayout.astro');
 
 test('the shared layout publishes absolute OG and Twitter card metadata with the supplied fallback image', () => {
-  const asset = 'public/images/pucz-hu-og.gif';
+  const asset = 'public/images/pucz-hu-og.png';
   assert.ok(fs.existsSync(asset), 'the actual uploaded social preview artwork must be in public/images');
   const bytes = fs.readFileSync(asset);
-  assert.equal(bytes.toString('ascii', 0, 6), 'GIF89a');
-  assert.equal(bytes.readUInt16LE(6), 1200);
-  assert.equal(bytes.readUInt16LE(8), 630);
+  assert.equal(bytes.toString('hex', 0, 8), '89504e470d0a1a0a');
+  assert.equal(bytes.readUInt32BE(16), 1200);
+  assert.equal(bytes.readUInt32BE(20), 630);
   assert.ok(bytes.length > 5000, 'do not substitute a one-pixel placeholder');
-  assert.match(base, /const defaultOgImage = '\/images\/pucz-hu-og\.gif'/);
+  assert.match(base, /const defaultOgImage = '\/images\/pucz-hu-og\.png'/);
   assert.match(base, /const ogImageUrl = new URL\(chosenOgImage, siteOrigin\)\.href/);
   assert.match(base, /content=\{ogImageUrl\}/);
   for (const meta of ['og:type','og:site_name','og:title','og:description','og:url','og:image','og:image:alt'])

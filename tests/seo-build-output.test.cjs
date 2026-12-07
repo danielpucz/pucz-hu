@@ -34,7 +34,7 @@ test('real homepage HTML includes title, text, canonical, schema and meta descri
   assert.ok(home.includes('<link rel="canonical" href="https://pucz.hu/"'));
   assert.ok(home.includes('name="description"'));
   assert.ok(home.includes('property="og:image"'));
-  assert.ok(home.includes('content="https://pucz.hu/images/pucz-hu-og.gif"'));
+  assert.ok(home.includes('content="https://pucz.hu/images/pucz-hu-og.png"'));
   assert.ok(home.includes('"@type":"WebSite"'));
   assert.ok(!home.includes('<meta name="robots" content="noindex"'), 'production should be indexable');
 });
@@ -56,7 +56,7 @@ test('real recipe HTML has its own description, title, cover and Recipe JSON-LD'
 
 test('real list HTML has the site suffix and default social image', () => {
   assert.ok(lists.includes('<title>A List of Things That Sparks Joy ~ Pucz.hu</title>'));
-  assert.ok(lists.includes('content="https://pucz.hu/images/pucz-hu-og.gif"'));
+  assert.ok(lists.includes('content="https://pucz.hu/images/pucz-hu-og.png"'));
 });
 
 test('legacy 301 redirects point to real generated pages, not missing endpages', () => {
