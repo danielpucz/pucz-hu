@@ -8,22 +8,3 @@
     <span class="mail-short">Write</span>
   </a>
 </header>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <filter id="emblem-hover">
-    <feFlood flood-color="#008EB3" />
-    <feComposite in2="SourceAlpha" operator="in" />
-  </filter>
-</svg>
-
-<style is:inline>
-  @media (hover: hover) {
-    .brand:hover img {
-      filter: url(#emblem-hover);
-    }
-  }
-
-  .brand:focus-visible img {
-    filter: url(#emblem-hover);
-  }
-</style>

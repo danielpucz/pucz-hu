@@ -66,7 +66,8 @@ const jsonLd = JSON.stringify(structuredData || (
   <meta name="twitter:image" content={ogImageUrl} />
   <meta name="twitter:image:alt" content={imageAlt} />
   {jsonLd !== "null" && <script type="application/ld+json" set:html={jsonLd} />}
-  <link rel="icon" type="image/png" sizes="120x120" href="/favicon.png" />
+  <link rel="icon" type="image/x-icon" sizes="32x32" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
   <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
   {(noindex || isPreview) && <meta name="robots" content="noindex" />}
   <title>{title}</title>
