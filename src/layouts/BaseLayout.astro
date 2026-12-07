@@ -28,11 +28,11 @@ const siteOrigin = Astro.site ?? new URL('https://pucz.hu');
 const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).href;
 // Netlify previews should not appear as duplicate URLs in search results.
 const isPreview = ['deploy-preview', 'branch-deploy'].includes(process.env.CONTEXT || '');
-const defaultOgImage = '/images/pucz-hu-og.gif';
+const defaultOgImage = '/images/pucz-hu-og.png';
 const chosenOgImage = ogImage?.trim() || defaultOgImage;
 const ogImageUrl = new URL(chosenOgImage, siteOrigin).href;
 const imageAlt = chosenOgImage === defaultOgImage
-  ? 'A blue heart with a rotating globe above the words “Pucz Dani’s Little Corner of the Internet”'
+  ? 'A light blue heart with a globe in its upper-left corner on a dark blue background'
   : ogImageAlt?.trim() || title;
 const jsonLd = JSON.stringify(structuredData || (
   Astro.url.pathname === '/' ? {
