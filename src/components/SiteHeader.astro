@@ -1,6 +1,6 @@
 <header class="site-header">
   <a class="brand" href="/">
-    <img src="/images/emblem-animation-final.gif" alt="" width="78" height="72" />
+    <img src="/images/heart-globe-500.gif" alt="" width="500" height="500" />
     <span>Pucz Dani’s <span class="brand-title">Little corner of the Internet</span></span>
   </a>
   <a class="mail" href="mailto:dani@pucz.hu">
@@ -8,3 +8,17 @@
     <span class="mail-short">Write</span>
   </a>
 </header>
+
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <filter id="header-emblem-ink">
+    <feFlood class="emblem-ink" flood-color="#381652" />
+    <feComposite in2="SourceAlpha" operator="in" />
+  </filter>
+</svg>
+
+<style is:inline>
+  .site-header .brand img { filter: url(#header-emblem-ink); }
+  @media (prefers-color-scheme: dark) {
+    #header-emblem-ink .emblem-ink { flood-color: #F0EEE6; }
+  }
+</style>
